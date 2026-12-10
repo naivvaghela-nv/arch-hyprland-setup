@@ -1,0 +1,50 @@
+# ── Plugins ──────────────────────────────────────────────────────
+[[ -r /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+[[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# ── History ──────────────────────────────────────────────────────
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE=~/.zsh_history
+setopt hist_ignore_dups
+setopt hist_ignore_space
+setopt share_history
+
+# ── Useful options ───────────────────────────────────────────────
+setopt autocd
+setopt correct
+setopt interactive_comments
+
+# ── Aliases ──────────────────────────────────────────────────────
+alias ls='ls --color=auto'
+alias ll='ls -la --color=auto'
+alias la='ls -a --color=auto'
+alias grep='grep --color=auto'
+alias cls='clear'
+alias vim='nvim'
+alias vi='nvim'
+alias update='sudo pacman -Syu'
+alias install='sudo pacman -Syu'
+alias remove='sudo pacman -Rns'
+alias search='sudo pacman -Ss'
+alias reload='hyprctl reload'
+alias wallpaper='awww img'
+alias tty-clock='tty-clock -c -b'
+
+# ── Completion ───────────────────────────────────────────────────
+autoload -Uz compinit
+compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# ── Starship prompt ──────────────────────────────────────────────
+eval "$(starship init zsh)"
+
+if [[ -z "$HACKER_MODE" ]]; then
+    fastfetch
+fi
+
+hacker-mode() {
+    kitty --config ~/.config/kitty/hacker.conf env HACKER_MODE=1 zsh -c "fastfetch -c ~/.config/fastfetch/hacker.jsonc; exec zsh"
+}
+

@@ -1,0 +1,46 @@
+@define-color background #0f1417;
+@define-color foreground #dfe3e7;
+@define-color muted #c0c7cd;
+@define-color surface #41484d;
+@define-color accent #8fcef3;
+@define-color on_accent #003549;
+
+window { background-color: transparent; }
+.calendar-panel {
+    background-color: alpha(@background, 0.70);
+    border: 1px solid alpha(@accent, 0.55);
+    border-radius: 18px;
+    padding: 18px 20px 14px;
+    min-width: 310px;
+    color: @foreground;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+}
+.calendar-header { margin-bottom: 12px; }
+.month { color: @foreground; font-size: 16px; font-weight: bold; }
+.calendar-header button {
+    color: @muted;
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    box-shadow: none;
+    text-shadow: none;
+    font-size: 22px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+}
+.calendar-header button:hover, .today-button:hover { background: alpha(@surface, 0.65); color: @accent; }
+.weekday { color: @muted; font-size: 11px; font-weight: bold; min-height: 30px; }
+.day { color: @foreground; font-size: 13px; min-width: 38px; min-height: 36px; border-radius: 10px; }
+.today { color: @on_accent; background-color: @accent; font-weight: bold; }
+.today-button {
+    color: @accent;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 5px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+}

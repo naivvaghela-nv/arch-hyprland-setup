@@ -1,0 +1,42 @@
+/* ── Dynamic Wallpaper Colors ── */
+@define-color background {{colors.background.default.hex}};
+@define-color foreground {{colors.on_background.default.hex}};
+@define-color surface    {{colors.surface_variant.default.hex}};
+@define-color accent     {{colors.primary.default.hex}};
+
+* {
+    background-image: none;
+    font-family: "JetBrainsMono Nerd Font";
+}
+
+window {
+    background-color: alpha(@background, 0.3);
+}
+
+button {
+    color: @foreground;
+    background-color: alpha(@surface, 0.45);
+    border: 1px solid alpha(@accent, 0.25);
+    border-radius: 16px;
+    margin: 12px;
+    padding: 24px 16px;
+    font-size: 24px;
+    
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    transition: all 0.25s ease;
+} 
+
+button:hover {
+    background-color: alpha(@accent, 0.18);
+    border-color: alpha(@accent, 0.6);
+    color: @accent;
+    box-shadow: 0 8px 40px alpha(@accent, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+button:focus {
+    outline: none;
+    border-color: @accent;
+}

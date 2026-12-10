@@ -1,0 +1,31 @@
+#window, window {
+    background-color: transparent;
+}
+
+#box, .box {
+    background-color: #1c2023;
+    border: 3px solid #8fcef3;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+#search, .search, entry {
+    background-color: #262b2e;
+    border: 1px solid #8b9297;
+    color: #dfe3e7;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+#entry:selected, .entry:selected {
+    background-color: #004c69;
+    border-radius: 6px;
+}
+
+#text:selected, .text:selected {
+    color: #c4e7ff;
+}
+
+#text, .text, label {
+    color: #dfe3e7;
+}

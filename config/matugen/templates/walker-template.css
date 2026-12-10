@@ -1,0 +1,31 @@
+#window, window {
+    background-color: transparent;
+}
+
+#box, .box {
+    background-color: {{colors.surface_container.dark.hex}};
+    border: 3px solid {{colors.primary.dark.hex}};
+    border-radius: 14px;
+    padding: 16px;
+}
+
+#search, .search, entry {
+    background-color: {{colors.surface_container_high.dark.hex}};
+    border: 1px solid {{colors.outline.dark.hex}};
+    color: {{colors.on_surface.dark.hex}};
+    border-radius: 8px;
+    padding: 8px;
+}
+
+#entry:selected, .entry:selected {
+    background-color: {{colors.primary_container.dark.hex}};
+    border-radius: 6px;
+}
+
+#text:selected, .text:selected {
+    color: {{colors.on_primary_container.dark.hex}};
+}
+
+#text, .text, label {
+    color: {{colors.on_surface.dark.hex}};
+}

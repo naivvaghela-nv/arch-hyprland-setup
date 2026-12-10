@@ -1,0 +1,15 @@
+[General]
+Version=202
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[PreviewSettings]
+Plugins=imagethumbnail,jpegthumbnail
+
+[UiSettings]
+ColorScheme=Matugen

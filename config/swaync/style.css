@@ -1,0 +1,344 @@
+@define-color background #0f1417;
+@define-color foreground #dfe3e7;
+@define-color gray       #41484d;
+@define-color red        #ffb4ab;
+@define-color blue       #b5c9d7;
+@define-color green      #cac1e9;
+@define-color accent     #8fcef3;
+@define-color on_accent  #003549;
+@define-color selection  #004c69;
+
+* {
+    outline: none;
+    font-family: "JetBrainsMono Nerd Font Mono", monospace;
+    font-size: 13pt;
+    text-shadow: none;
+    color: @foreground;
+    background: transparent;
+}
+
+/* Control center */
+.control-center {
+    background-color: alpha(@background, 0.70);
+    border: 1px solid alpha(@accent, 0.25);
+    border-radius: 10px;
+    box-shadow: none;
+    padding: 12px;
+}
+
+.control-center .notification-row .notification-background {
+    border-radius: 8px;
+    margin-top: 6px;
+}
+
+.control-center button:focus:focus-visible,
+.control-center switch:focus:focus-visible,
+.control-center scale:focus:focus-visible,
+.control-center entry:focus:focus-visible,
+.control-center .notification-row:focus:focus-visible,
+.control-center .notification-group:focus:focus-visible {
+    outline: 2px solid @accent;
+    outline-offset: -2px;
+}
+
+.control-center .notification-row:focus:focus-visible,
+.control-center .notification-group:focus:focus-visible {
+    background-color: alpha(@selection, 0.6);
+    border-radius: 8px;
+}
+
+/* ── Notifications ── */
+.notification {
+    background-color: alpha(@background, 0.55);
+    border: 1px solid @gray;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.notification > *:last-child > * {
+    margin: 5px;
+}
+
+.notification .text-box .summary {
+    font-size: 12pt;
+    font-weight: 600;
+}
+
+.notification .text-box .time {
+    font-size: 9.5pt;
+    font-weight: normal;
+    color: @blue;
+}
+
+.notification .text-box .body {
+    font-size: 11pt;
+}
+
+.notification-content {
+    padding: 15px 10px 10px 20px;
+}
+
+.notification-action > button {
+    padding: unset;
+    margin: unset;
+}
+.notification-action > label {
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.notification.critical {
+    background-color: mix(@background, @red, 0.15);
+    border-color: @red;
+}
+.notification.low,
+.notification.normal {
+    background-color: alpha(@background, 0.45);
+}
+
+.control-center .notification.low,
+.control-center .notification.normal {
+    background-color: alpha(@background, 0.82);
+}
+
+.control-center .control-center-list .notification .notification-default-action:hover,
+.control-center .control-center-list .notification .notification-action:hover {
+    background-color: @selection;
+}
+
+/* ── Close / group buttons ── */
+.close-button {
+    background-color: alpha(@gray, 0.9);
+    border-radius: 100px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
+    color: @foreground;
+    min-width: 24px;
+    min-height: 24px;
+}
+.close-button:hover {
+    background-color: @red;
+    color: @background;
+}
+
+.notification-group-header,
+.notification-group-icon {
+    font-size: 0.9rem;
+    color: alpha(@foreground, 0.75);
+}
+
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
+    background-color: alpha(@gray, 0.8);
+    border-radius: 8px;
+    color: @foreground;
+}
+.notification-group-collapse-button:hover {
+    background-color: alpha(@blue, 0.8);
+}
+.notification-group-close-all-button:hover {
+    background-color: alpha(@red, 0.8);
+}
+
+/* Sliders */
+scale trough highlight {
+    background-color: @accent;
+    border-radius: 999px;
+}
+scale trough {
+    margin: 0 10px;
+    background-color: @gray;
+    border-radius: 999px;
+    min-height: 8px;
+    min-width: 70px;
+}
+scale slider {
+    background-color: @foreground;
+    border-radius: 999px;
+    min-width: 16px;
+    min-height: 16px;
+    box-shadow: none;
+}
+
+scale:hover slider {
+    background-color: @accent;
+}
+
+tooltip {
+    background-color: alpha(@gray, 0.95);
+    border-radius: 8px;
+    color: @foreground;
+}
+
+/*** ── Widgets ── ***/
+
+/* Buttons grid */
+.widget-buttons-grid {
+    font-size: 1.1rem;
+    padding: 14px 14px 8px;
+    margin: unset;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background-color: alpha(@background, 0.55);
+    border: 1px solid @gray;
+    border-radius: 8px;
+    min-width: 64px;
+    min-height: 34px;
+    padding: 6px;
+    margin: 0 3px 0;
+    color: @foreground;
+    font-size: 1.6rem;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+/* Force icon/label color inside buttons - GTK sets these on children */
+.widget-buttons-grid > flowbox > flowboxchild > button label {
+    font-size: 20pt;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button * {
+    color: @foreground;
+    -gtk-icon-style: symbolic;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background-color: @selection;
+    border-color: @selection;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+    background-color: @accent;
+    border-color: @accent;
+    color: @on_accent;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked * {
+    color: @on_accent;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked:hover {
+    background-color: mix(@accent, @foreground, 0.2);
+}
+
+/* Mpris widget */
+.widget-mpris .widget-mpris-player {
+    padding: 14px;
+    margin: 10px 14px;
+    background-color: alpha(@background, 0.5);
+    border: 1px solid @gray;
+    border-radius: 8px;
+    box-shadow: none;
+}
+.widget-mpris .widget-mpris-player .widget-mpris-album-art {
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.widget-mpris .widget-mpris-player .widget-mpris-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin: 0 8px 4px 8px;
+    color: @foreground;
+}
+.widget-mpris .widget-mpris-player .widget-mpris-subtitle {
+    font-size: 0.95rem;
+    color: alpha(@foreground, 0.7);
+}
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button {
+    color: @foreground;
+    border-radius: 100px;
+    min-width: 32px;
+    min-height: 32px;
+}
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button:hover {
+    background-color: @selection;
+}
+.widget-mpris > box > button:hover {
+    background-color: alpha(@gray, 0.6);
+}
+
+/* Volume widget */
+.widget-volume {
+    padding: 8px 5px 5px 5px;
+    margin: unset;
+    font-size: 1.3rem;
+    color: @foreground;
+}
+.widget-volume > box > button {
+    border: none;
+    border-radius: 8px;
+    color: @foreground;
+}
+
+.widget-volume > box > button:hover {
+    background-color: @selection;
+}
+
+.per-app-volume {
+    padding: 4px 8px 8px 8px;
+    margin: 0 8px 8px 8px;
+    color: @foreground;
+}
+
+/* Backlight widget */
+.widget-backlight {
+    padding: 0 60px 3px 5px;
+    margin: unset;
+    font-size: 1.3rem;
+    color: @foreground;
+}
+
+/* DND widget — use @accent instead of container colors */
+.widget-dnd {
+    font-weight: bold;
+    margin: unset;
+    padding: 16px 15px 12px 15px;
+    color: @foreground;
+}
+.widget-dnd > switch {
+    font-size: initial;
+    border-radius: 100px;
+    background-color: @gray;
+    border: none;
+    box-shadow: none;
+    padding: 3px;
+}
+.widget-dnd > switch:checked {
+    background-color: @accent;
+}
+.widget-dnd > switch slider {
+    background-color: @foreground;
+    border-radius: 12px;
+    min-width: 18px;
+    min-height: 18px;
+}
+
+.widget-dnd > switch:checked slider {
+    background-color: @on_accent;
+}
+
+/* Title widget */
+.widget-title {
+    padding: 15px;
+    margin: unset;
+    font-weight: bold;
+}
+.widget-title > label {
+    font-size: 13pt;
+    color: @accent;
+}
+.widget-title > button {
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0 4px;
+    margin: unset;
+    text-shadow: none;
+    background-color: @selection;
+    border: 1px solid @gray;
+    box-shadow: none;
+    border-radius: 8px;
+    color: @foreground;
+    font-size: 1rem;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+.widget-title > button:hover {
+    background-color: @red;
+    color: @background;
+}
+
+.widget-title > button:hover * {
+    color: @background;
+}

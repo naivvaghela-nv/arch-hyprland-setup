@@ -1,0 +1,31 @@
+#window {
+    background-color: transparent;
+}
+
+#box {
+    background-color: rgba(38, 30, 24, 1);
+    border: 2px solid #ffb878;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+#search {
+    background-color: #312822;
+    border: 1px solid #9e8e82;
+    color: #efe0d5;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+#entry:selected {
+    background-color: rgba(107, 59, 4, 1);
+    border-radius: 6px;
+}
+
+#text:selected {
+    color: #ffdcc1;
+}
+
+#text {
+    color: #efe0d5;
+}

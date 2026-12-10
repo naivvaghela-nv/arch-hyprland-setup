@@ -1,0 +1,94 @@
+@define-color base    {{colors.background.default.hex}};
+@define-color surface {{colors.surface_variant.default.hex}};
+@define-color text    {{colors.on_background.default.hex}};
+@define-color subtext {{colors.on_surface_variant.default.hex}};
+@define-color purple  {{colors.primary.default.hex}};
+@define-color blue    {{colors.secondary.default.hex}};
+@define-color green   {{colors.tertiary.default.hex}};
+@define-color yellow  {{colors.tertiary_container.default.hex}};
+@define-color red     {{colors.error.default.hex}};
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Hack Nerd Font", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* This makes the default, blocky GTK window wrapper completely invisible */
+window#waybar {
+    background-color: transparent;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* This targets the main horizontal box holding everything inside the bar */
+#waybar > box {
+    background: alpha(@base, 0.35);
+    color: @text;
+    border-radius: 999px;
+    border: 1px solid alpha(@purple, 0.32);
+    transition: background-color 600ms ease, color 600ms ease, border-color 600ms ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    margin: 0px; 
+}
+
+/* Reset padding back to normal for your modules inside the single bar */
+.modules-left { padding: 0 12px; }
+.modules-center { padding: 0 12px; }
+.modules-right { padding: 0 12px; }
+
+#workspaces { padding: 0 2px; }
+
+#workspaces button {
+    padding: 0 5px;
+    color: @subtext;
+    background: transparent;
+    font-size: 10px;
+    transition: all 0.15s ease;
+    min-width: 0;
+}
+
+#workspaces button.active {
+    color: @purple;
+    font-size: 12px;
+}
+
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover { color: @text; }
+
+#clock, #battery, #custom-notification {
+    transition: color 600ms ease;
+}
+
+#clock {
+    color: @text;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    padding: 0 6px;
+}
+
+#battery {
+    color: @green;
+    padding: 0 8px;
+}
+
+#battery.warning { color: @yellow; }
+#battery.critical {
+    color: @red;
+    animation: blink 1s linear infinite;
+}
+#battery.charging { color: @green; }
+
+@keyframes blink { 50% { opacity: 0.4; } }
+
+#custom-notification {
+    color: @blue;
+    padding: 0 10px 0 4px;
+}

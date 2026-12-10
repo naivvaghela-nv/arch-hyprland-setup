@@ -1,0 +1,11 @@
+theme = "matugen"
+app_launch_prefix = ""
+terminal = "kitty"
+
+[ui]
+anchors = ["top"]
+width = 700
+height = 450
+show_search = true
+show_icons = true
+close_when_open = false
