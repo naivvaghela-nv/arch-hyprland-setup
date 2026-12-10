@@ -108,6 +108,7 @@ The helper uses `LD_PRELOAD` and Qt/KDE APIs. Test it after system updates; it m
 | Open wallpaper gallery | `Super + W` |
 | Open app launcher | `Super + R` |
 | Open terminal | `Super + Enter` |
+| Open Dolphin | `Super + E` |
 | Show calendar | Click the Waybar date |
 | Split Dolphin view | `F3` in Dolphin |
 | Lock | `Super + Shift + L` |

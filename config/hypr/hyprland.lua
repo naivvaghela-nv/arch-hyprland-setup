@@ -330,6 +330,7 @@ hl.layer_rule({
 -- Main keyboard shortcuts
 
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
+hl.bind(mod .. " + E", hl.dsp.exec_cmd("gtk-launch org.kde.dolphin"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + M", hl.dsp.exit())
 hl.bind(mod .. " + R", hl.dsp.exec_cmd(menu))
