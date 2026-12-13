@@ -2,6 +2,22 @@
 
 A customizable Arch Linux and Hyprland desktop with a Waybar calendar, Rofi wallpaper gallery, dynamic Matugen colors, optional HyprGlass refraction and optional mpvpaper video wallpapers.
 
+## Desktop preview
+
+A look at the full setup with wallpaper-matched colors and the optional glass effects. The exact appearance depends on the profile and wallpaper you choose.
+
+**Dolphin and Kitty**
+
+![Dolphin and terminal windows using the wallpaper-matched glass theme](system-preview-images/file_manager-terminal.png)
+
+**Wallpaper gallery and notification center**
+
+![Rofi wallpaper gallery and the SwayNC notification center](system-preview-images/notification-wallpaper_window.png)
+
+**Waybar calendar**
+
+![Waybar calendar open over a system monitor](system-preview-images/calendar-task_manager.png)
+
 ## Choose your profile
 
 | Profile | Features |
