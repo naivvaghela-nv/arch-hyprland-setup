@@ -1,0 +1,13 @@
+name = "Quiet Glass"
+css = "style.css"
+
+[layout]
+alignment = "center"
+arrangement = "vertical"
+spacing = 0
+padding = 0
+clock_visible = true
+idle_clock_visible = true
+avatar_visible = false
+battery_percentage = true
+keyboard_scale = 1.0

@@ -11,9 +11,10 @@ ROOT = Path(__file__).resolve().parent
 PROFILES = {
     'basic': 'Static colors, still wallpapers, Hyprlock',
     'dynamic': 'Matugen colors and Hyprlock',
-    'glass': 'Dynamic colors plus HyprGlass',
-    'live': 'Dynamic colors, HyprGlass and mpvpaper videos',
+    'glass': 'Matugen, HyprGlass and optional DeckLock',
+    'live': 'Glass profile with DeckLock support and mpvpaper videos',
 }
+ADVANCED = ('glass', 'live')
 BASE = ('hypr', 'waybar', 'rofi', 'kitty', 'swaync', 'wlogout',
         'gtk-3.0', 'gtk-4.0', 'fontconfig', 'fastfetch', 'dolphinrc', 'starship.toml')
 
@@ -37,6 +38,8 @@ def replace_once(text, old, new):
 
 def render(relative, content, profile):
     text = content.decode('utf-8')
+    if profile not in ADVANCED and str(relative) in ('hypr/hyprland.lua', 'wlogout/layout'):
+        text = replace_once(text, '~/.config/hypr/lock-screen.sh', 'hyprlock --grace 0')
     if str(relative) == 'hypr/hyprland.lua' and profile in ('basic', 'dynamic'):
         start = text.index('-- Quiet glass by default across applications and desktop surfaces.')
         end = text.index('-- A fine, wallpaper-colored outline like the Waybar edge.', start)
@@ -58,10 +61,16 @@ def render(relative, content, profile):
         text, count = re.subn(r'\n\[templates\.walker\]\n.*?(?=\n\[templates\.)', '\n', text, count=1, flags=re.S)
         if count != 1:
             raise ValueError('Walker template block not found')
+        if profile not in ADVANCED:
+            text, count = re.subn(r'\n\[templates\.decklock\]\n.*?(?=\n\[|\Z)', '\n', text, flags=re.S)
+            if count != 1:
+                raise ValueError('DeckLock template block not found')
     return text.encode('utf-8')
 
 def source_files(profile):
     names = BASE + (() if profile == 'basic' else ('matugen',))
+    if profile in ADVANCED:
+        names += ('decklock',)
     for name in names:
         src = ROOT / 'config' / name
         if not src.exists():
@@ -69,7 +78,10 @@ def source_files(profile):
         if src.is_file():
             yield src
         else:
-            yield from sorted(path for path in src.rglob('*') if path.is_file())
+            for path in sorted(path for path in src.rglob('*') if path.is_file()):
+                if profile not in ADVANCED and path.name in ('lock-screen.sh', 'decklock.css'):
+                    continue
+                yield path
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -100,7 +112,8 @@ def main():
     for _, rel, _ in files:
         print(f'  {rel}')
     print('No packages are installed by this program. See README for dependencies.')
-    if profile in ('glass', 'live'):
+    if profile in ADVANCED:
+        print('Optional DeckLock is experimental. Test its preview and authentication. Keep Hyprlock installed.')
         print('HyprGlass must be built separately for the target Hyprland version; otherwise it will be skipped.')
     if profile == 'live':
         print('mpvpaper must be installed separately and available in PATH.')

@@ -422,7 +422,7 @@ hl.bind("XF86MonBrightnessDown",
 -- Power menu and lock screen
 
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("wlogout"))
-hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock --grace 0"))
+hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd("~/.config/hypr/lock-screen.sh"))
 
 -- Screenshots
 

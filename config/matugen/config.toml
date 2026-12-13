@@ -55,3 +55,7 @@ output_path = "~/.config/waybar/calendar.css"
 input_path = "~/.config/matugen/templates/kde-colors.conf"
 output_path = "~/.local/share/color-schemes/Matugen.colors"
 post_hook = "python3 ~/.config/matugen/apply-kde-colors.py"
+
+[templates.decklock]
+input_path = "~/.config/matugen/templates/decklock.css"
+output_path = "~/.config/decklock/themes/quiet/style.css"

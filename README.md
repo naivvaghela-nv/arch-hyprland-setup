@@ -30,7 +30,7 @@ A look at the full setup with wallpaper-matched colors and the optional glass ef
 | --- | --- |
 | `basic` | Core desktop with fixed colors, a still wallpaper gallery and Hyprlock. HyprGlass and desktop blur are disabled |
 | `dynamic` | Basic desktop plus Matugen wallpaper colors, matching Hyprlock and still-image transitions |
-| `glass` | Dynamic profile plus HyprGlass presets, when a compatible plugin is installed |
+| `glass` | Dynamic profile plus optional HyprGlass and DeckLock with a Hyprlock fallback |
 | `live` | Glass profile plus mpvpaper videos in the gallery |
 
 The profiles install configurations, **not packages**. The glass and live profiles need their optional programs installed separately, as explained below. If HyprGlass is absent, the desktop runs with normal Hyprland blur. The basic profile disables Hyprland's blur and makes ordinary windows opaque, although app styles may still have transparent colors.
@@ -67,8 +67,20 @@ For live wallpapers, install [mpvpaper](https://github.com/GhostNaN/mpvpaper) fr
 
 **Super + Shift + L** and the power menu use the same locker. The first lock uses a dark background until you choose a wallpaper with **Super + W**. The gallery saves one private still at `~/.config/hypr/lock-wallpaper.jpg`, including for videos. The lock screen never uses a screenshot of your open windows.
 
-- **Basic** uses Hyprlock with a large clock, a softly blurred wallpaper and a rounded password field. Edit the color variables at the top of `~/.config/hypr/hyprlock.conf` to change the blue accents. The basic pack works without Matugen.
-- **Dynamic, glass and live** use the same layout with wallpaper colors. Edit `~/.config/matugen/templates/hyprlock.conf` to keep changes across wallpaper switches.
+- **Basic** uses Hyprlock with a large clock, a softly blurred wallpaper and a rounded password field. Edit the color variables at the top of `~/.config/hypr/hyprlock.conf` to change the blue accents. The basic pack requires neither Matugen nor DeckLock.
+- **Dynamic** uses the same layout with wallpaper colors. Edit `~/.config/matugen/templates/hyprlock.conf` to keep changes across wallpaper switches.
+- **Glass and live** prefer [DeckLock](https://github.com/yan-vidal/DeckLock/releases/tag/v0.3.6) with the Quiet Glass GTK theme, wallpaper accents and a low-speed aurora after 90 seconds on the lock screen. This timer changes the background only. The profiles do not configure automatic locking or a login manager.
+
+DeckLock 0.3.6 is experimental. The installer only copies settings. For Arch x86-64, follow the [upstream installation and checksum instructions](https://github.com/yan-vidal/DeckLock#install). The packaged version provides the `decklock` PAM service this profile expects. Keep Hyprlock installed. To use Hyprlock while testing, run `touch ~/.config/hypr/use-hyprlock` before installing DeckLock.
+
+```sh
+decklock --check-config
+decklock --preview
+```
+
+Escape exits the preview. It cannot test your password. Verify the PAM service and test a real unlock in a disposable session before relying on it. Rename the `use-hyprlock` marker to `use-hyprlock.off` to enable DeckLock again. Use `decklock --settings` to adjust it. Edit `~/.config/matugen/templates/decklock.css` for persistent theme changes.
+
+The launcher tries Hyprlock if DeckLock is absent, lacks a wallpaper, fails validation or exits with an error. It cannot recover a session trapped behind an acquired lock. Keep a working recovery method available.
 
 ## Install a profile
 

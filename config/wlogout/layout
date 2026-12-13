@@ -1,6 +1,6 @@
 {
     "label" : "lock",
-    "action" : "hyprlock --grace 0",
+    "action" : "~/.config/hypr/lock-screen.sh",
     "text" : "󰌾  Lock",
     "keybind" : "l"
 }

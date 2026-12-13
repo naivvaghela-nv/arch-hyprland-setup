@@ -1,0 +1,17 @@
+# DeckLock 0.3.6 resolves paths relative to this file.
+locale = "en-US"
+pam_service = "decklock"
+theme = "themes/quiet"
+background_pool = ["../hypr/lock-wallpaper.jpg"]
+system_keyboard = true
+idle_enabled = true
+idle_seconds = 90
+idle_reuse_background = false
+idle_pool = ["procedural:aurora"]
+
+[procedurals.aurora]
+color = "#99bfea"
+background = "#101321"
+density = 100
+speed = 0.28
+fps = 12
