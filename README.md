@@ -53,7 +53,7 @@ Root files such as this README and `install.py` are included. This skips checkou
 
 ## Dependencies
 
-Start with a working Hyprland session. All profiles use Hyprland, Waybar, Kitty, Rofi, SwayNC, Hyprlock, awww, Python, Pillow, ImageMagick, libnotify, GTK 3 and gtk-layer-shell. The animated calendar also requires a C compiler and pkg-config. `Super+E` opens Dolphin; install Dolphin if you want that shortcut. The font is JetBrainsMono Nerd Font.
+Start with a working Hyprland session. All profiles use Hyprland, Waybar, Kitty, Rofi, SwayNC, Hyprlock, awww, Python, Pillow, ImageMagick, libnotify, GTK 3 and gtk-layer-shell. Hyprlock music controls use playerctl and an MPRIS-compatible player. The animated calendar also requires a C compiler and pkg-config. `Super+E` opens Dolphin; install Dolphin if you want that shortcut. The font is JetBrainsMono Nerd Font.
 
 Dynamic, glass and live also require **Matugen 4.x**. The live profile additionally needs **FFmpeg** and **mpvpaper** on `PATH`. Install these from sources appropriate for your Arch system; check package availability before installing. The SwayNC controls use PipeWire/WirePlumber, NetworkManager, `rfkill`, `brightnessctl` and a polkit agent. Screenshot shortcuts use `grim`, `slurp` and `wl-clipboard`; the power menu uses `wlogout`.
 
@@ -63,11 +63,13 @@ For live wallpapers, install [mpvpaper](https://github.com/GhostNaN/mpvpaper) fr
 
 ## Lock screens
 
-![Basic Hyprlock with a clock, date and blue password outline over a mountain sunset](system-preview-images/hyprlock-basic.png)
+![Hyprlock with clock, date, media controls and notification island](system-preview-images/hyprlock-basic.png)
+
+The isolated preview shows the notification service as unavailable. In a running SwayNC session, the island shows the notification count.
 
 **Super + Shift + L** and the power menu use the same locker. The first lock uses a dark background until you choose a wallpaper with **Super + W**. The gallery saves one private still at `~/.config/hypr/lock-wallpaper.jpg`, including for videos. The lock screen never uses a screenshot of your open windows.
 
-- **Basic** uses Hyprlock with a large clock, a softly blurred wallpaper and a rounded password field. Edit the color variables at the top of `~/.config/hypr/hyprlock.conf` to change the blue accents. The basic pack requires neither Matugen nor DeckLock.
+- **Basic** uses Hyprlock with a clock, a softly blurred wallpaper, a rounded password field, music controls and a notification count. Edit the color variables at the top of `~/.config/hypr/hyprlock.conf` to change the blue accents. The notification island keeps message contents private. The basic pack requires neither Matugen nor DeckLock.
 - **Dynamic** uses the same layout with wallpaper colors. Edit `~/.config/matugen/templates/hyprlock.conf` to keep changes across wallpaper switches.
 - **Glass and live** prefer [DeckLock](https://github.com/yan-vidal/DeckLock/releases/tag/v0.3.6) with the Quiet Glass GTK theme, wallpaper accents and a low-speed aurora after 90 seconds on the lock screen. This timer changes the background only. The profiles do not configure automatic locking or a login manager.
 
