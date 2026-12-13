@@ -1,6 +1,6 @@
 {
     "label" : "lock",
-    "action" : "hyprlock",
+    "action" : "hyprlock --grace 0",
     "text" : "󰌾  Lock",
     "keybind" : "l"
 }

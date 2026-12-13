@@ -28,8 +28,8 @@ A look at the full setup with wallpaper-matched colors and the optional glass ef
 
 | Profile | Features |
 | --- | --- |
-| `basic` | Core desktop, fixed colors and still wallpaper gallery; HyprGlass and Hyprland blur disabled |
-| `dynamic` | Basic desktop plus Matugen wallpaper colors and still-image transitions |
+| `basic` | Core desktop with fixed colors, a still wallpaper gallery and Hyprlock. HyprGlass and desktop blur are disabled |
+| `dynamic` | Basic desktop plus Matugen wallpaper colors, matching Hyprlock and still-image transitions |
 | `glass` | Dynamic profile plus HyprGlass presets, when a compatible plugin is installed |
 | `live` | Glass profile plus mpvpaper videos in the gallery |
 
@@ -60,6 +60,15 @@ Dynamic, glass and live also require **Matugen 4.x**. The live profile additiona
 HyprGlass needs a build that matches your exact Hyprland and library versions. Follow the [upstream HyprGlass build instructions](https://github.com/hyprnux/hyprglass), then install its compatible plugin to `~/.local/lib/hyprglass/hyprglass-local.so`. Rebuild it after relevant updates. The tracked binary in `builds/` was built for the original machine and is **not automatically installed**.
 
 For live wallpapers, install [mpvpaper](https://github.com/GhostNaN/mpvpaper) from a trusted package or build it from source. Ensure `command -v mpvpaper` returns its location, and keep `mpvpaper-holder` alongside it if your build uses it. The `builds/` files are examples from the original machine, not portable binaries. FFmpeg extracts a video frame for Matugen colors; playback is muted and configured to pause for fullscreen windows when supported by the compositor.
+
+## Lock screens
+
+![Basic Hyprlock with a clock, date and blue password outline over a mountain sunset](system-preview-images/hyprlock-basic.png)
+
+**Super + Shift + L** and the power menu use the same locker. The first lock uses a dark background until you choose a wallpaper with **Super + W**. The gallery saves one private still at `~/.config/hypr/lock-wallpaper.jpg`, including for videos. The lock screen never uses a screenshot of your open windows.
+
+- **Basic** uses Hyprlock with a large clock, a softly blurred wallpaper and a rounded password field. Edit the color variables at the top of `~/.config/hypr/hyprlock.conf` to change the blue accents. The basic pack works without Matugen.
+- **Dynamic, glass and live** use the same layout with wallpaper colors. Edit `~/.config/matugen/templates/hyprlock.conf` to keep changes across wallpaper switches.
 
 ## Install a profile
 

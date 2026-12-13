@@ -56,6 +56,8 @@ else
 fi
 if [ -n "$old_pid" ]; then kill "$old_pid" 2>/dev/null || true; fi
 printf '%s\n' "$WALLPAPER" > "$HOME/.config/hypr/.last-wallpaper"
+python3 "$HOME/.config/hypr/lock-image.py" "$THEME_IMAGE" ||
+    notify-send "Lock screen" "Could not refresh the lock wallpaper."
 sleep 0.65
 if ! matugen image "$THEME_IMAGE" --mode dark --source-color-index 0; then
     notify-send "Wallpaper" "The wallpaper changed, but theme generation failed."

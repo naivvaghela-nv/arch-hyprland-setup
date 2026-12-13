@@ -9,8 +9,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 PROFILES = {
-    'basic': 'Static colors, still wallpapers, no glass plugin',
-    'dynamic': 'Wallpaper colors via Matugen; no glass plugin',
+    'basic': 'Static colors, still wallpapers, Hyprlock',
+    'dynamic': 'Matugen colors and Hyprlock',
     'glass': 'Dynamic colors plus HyprGlass',
     'live': 'Dynamic colors, HyprGlass and mpvpaper videos',
 }
@@ -25,6 +25,8 @@ exec 9>"${XDG_RUNTIME_DIR:-/tmp}/wallpaper-theme.lock"
 flock 9 || exit 1
 awww img "$wallpaper" --transition-type any --transition-duration 1.6 \\
     --transition-fps 60 --transition-bezier 0.42,0,0.58,1 || exit 1
+python3 "$HOME/.config/hypr/lock-image.py" "$wallpaper" ||
+    notify-send "Lock screen" "Could not refresh the lock wallpaper."
 printf '%s\\n' "$wallpaper" > "$HOME/.config/hypr/.last-wallpaper"
 '''
 
