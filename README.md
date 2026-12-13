@@ -14,6 +14,12 @@ A look at the full setup with wallpaper-matched colors and the optional glass ef
 
 ![Rofi wallpaper gallery and the SwayNC notification center](system-preview-images/notification-wallpaper_window.png)
 
+**Purple wallpaper and matching desktop colors**
+
+![Purple sunset wallpaper and matching Waybar](system-preview-images/new-wallpaper.png)
+
+![Purple theme applied to Dolphin and terminal windows](system-preview-images/changed_wallpaper.png)
+
 **Waybar calendar**
 
 ![Waybar calendar open over a system monitor](system-preview-images/calendar-task_manager.png)
