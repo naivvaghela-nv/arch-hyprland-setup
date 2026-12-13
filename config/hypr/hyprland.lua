@@ -76,6 +76,7 @@ if hl.plugin.hyprglass then
     -- Include desktop surfaces, while keeping wallpaper and lock surfaces intact.
     hg.layer("*")
     hg.layer("awww-daemon", { exclude = true })
+    hg.layer("mpvpaper", { exclude = true })
     hg.layer("hyprlock", { exclude = true })
     hg.layer("swaylock", { exclude = true })
     hg.layer("hyprpicker", { exclude = true })

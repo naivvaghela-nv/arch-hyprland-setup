@@ -15,6 +15,7 @@ cache_dir = Path(os.environ.get("XDG_CACHE_HOME", home / ".cache")) / "wallpaper
 theme = home / ".config/rofi/wallpaper-gallery.rasi"
 apply_theme = home / ".config/hypr/apply-theme.sh"
 supported = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+video_formats = {".mp4", ".webm", ".mkv", ".mov", ".m4v"}
 
 
 def notify(message):
@@ -55,7 +56,7 @@ def main():
         return 1
     images = sorted(
         (p for p in wallpaper_dir.rglob("*")
-         if p.is_file() and p.suffix.lower() in supported
+         if p.is_file() and p.suffix.lower() in supported | video_formats
          and "\n" not in str(p) and "\x00" not in str(p) and "\x1f" not in str(p)),
         key=lambda p: str(p.relative_to(wallpaper_dir)).casefold(),
     )
@@ -69,16 +70,23 @@ def main():
         key = hashlib.sha256(f"{path}\0{stat.st_mtime_ns}\0{stat.st_size}".encode()).hexdigest()
         thumbnail = cache_dir / f"{key}.png"
         if not thumbnail.exists():
-            result = subprocess.run(
-                ["magick", str(path) + "[0]", "-auto-orient", "-thumbnail", "300x180^",
-                 "-gravity", "center", "-extent", "300x180", str(thumbnail)],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            )
+            if path.suffix.lower() in video_formats:
+                command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(path),
+                           "-frames:v", "1", "-vf", "scale=300:180:force_original_aspect_ratio=increase,crop=300:180", str(thumbnail)]
+            else:
+                command = ["magick", str(path) + "[0]", "-auto-orient", "-thumbnail", "300x180^",
+                           "-gravity", "center", "-extent", "300x180", str(thumbnail)]
+            result = subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if result.returncode:
+                if path.suffix.lower() in video_formats:
+                    continue
                 thumbnail = path
         entries.append((path, thumbnail, moods_for_image(thumbnail)))
 
     groups = {"All wallpapers": entries}
+    live = [entry for entry in entries if entry[0].suffix.lower() in video_formats]
+    if live:
+        groups["Live wallpapers"] = live
     for name in ("Purple & blue", "Green", "Warm", "Neutral"):
         group = [entry for entry in entries if name in entry[2]]
         if group:
@@ -89,7 +97,7 @@ def main():
         mood_menu = subprocess.run(
             ["rofi", "-dmenu", "-i", "-no-show-icons", "-format", "i", "-no-custom", "-p", "Theme",
              "-theme", str(theme), "-theme-str",
-             "window { width: 480px; } listview { columns: 1; lines: 5; } "
+             "window { width: 480px; } listview { columns: 1; lines: 6; } "
              "element { children: [ element-text ]; orientation: horizontal; padding: 12px; } "
              "element-text { horizontal-align: 0.0; } entry { placeholder: \"Choose a theme\"; }"],
             input=mood_rows.encode(), stdout=subprocess.PIPE,
@@ -107,7 +115,7 @@ def main():
         entries = groups[selected_mood]
         rows = []
         for path, thumbnail, _ in entries:
-            label = str(path.relative_to(wallpaper_dir))
+            label = ("▶ " if path.suffix.lower() in video_formats else "") + str(path.relative_to(wallpaper_dir))
             rows.append(f"{label}\0icon\x1f{thumbnail}\n")
         result = subprocess.run(
             ["rofi", "-dmenu", "-i", "-show-icons", "-format", "i", "-no-custom",
