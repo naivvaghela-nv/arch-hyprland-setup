@@ -65,7 +65,7 @@ For live wallpapers, install [mpvpaper](https://github.com/GhostNaN/mpvpaper) fr
 
 ![Hyprlock with clock, date, media controls and notification island](system-preview-images/hyprlock-basic.png)
 
-The isolated preview shows the notification service as unavailable. In a running SwayNC session, the island shows the notification count.
+This 1920 × 1080 screenshot shows Hyprlock in full screen with a sample track and notification count.
 
 **Super + Shift + L** and the power menu use the same locker. The first lock uses a dark background until you choose a wallpaper with **Super + W**. The gallery saves one private still at `~/.config/hypr/lock-wallpaper.jpg`, including for videos. The lock screen never uses a screenshot of your open windows.
 
